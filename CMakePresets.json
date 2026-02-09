@@ -1,0 +1,70 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 4,
+    "minor": 0,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-mingw-ninja",
+      "displayName": "Windows MinGW (Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/windows-mingw-ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "KEEP_SYNC_MINGW_STATIC_RUNTIME": "ON"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "windows-mingw-makefiles",
+      "displayName": "Windows MinGW (MinGW Makefiles)",
+      "generator": "MinGW Makefiles",
+      "binaryDir": "${sourceDir}/build/windows-mingw-makefiles",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "KEEP_SYNC_MINGW_STATIC_RUNTIME": "ON"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "linux-gcc-ninja",
+      "displayName": "Linux GCC (Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-gcc-ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "KEEP_SYNC_MINGW_STATIC_RUNTIME": "OFF"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-mingw-ninja",
+      "configurePreset": "windows-mingw-ninja"
+    },
+    {
+      "name": "windows-mingw-makefiles",
+      "configurePreset": "windows-mingw-makefiles"
+    },
+    {
+      "name": "linux-gcc-ninja",
+      "configurePreset": "linux-gcc-ninja"
+    }
+  ]
+}
+
